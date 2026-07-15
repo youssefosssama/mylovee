@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أنا آسف يا قلبي ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff85a1;
+            --bg-color: #fff0f3;
+            --dark-color: #590d22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* تأثير القلوب المتساقطة */
+        .heart-fall {
+            position: absolute;
+            top: -10%;
+            font-size: 20px;
+            color: var(--secondary-color);
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(89, 13, 34, 0.1);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            transition: all 0.5s ease-in-out;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 1. قسم الجواب المغلق */
+        #login-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .envelope-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h2 {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        input[type="password"] {
+            width: 80%;
+            padding: 12px 20px;
+            margin: 15px 0;
+            border: 2px solid var(--secondary-color);
+            border-radius: 25px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(255, 77, 109, 0.3);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--dark-color);
+            transform: scale(1.05);
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* 2. قسم المحتوى الرئيسي */
+        #content-section {
+            display: none;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* مشغل الموسيقى */
+        .music-player {
+            background: #fff;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .music-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* العداد الزمني */
+        .timer-card {
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .timer-card p {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .time-box {
+            background: white;
+            padding: 8px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .time-box label {
+            font-size: 10px;
+            color: #888;
+        }
+
+        /* الكروت والرسائل */
+        .gallery {
+            position: relative;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .slide p {
+            margin-top: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: bold;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 0 5px;
+        }
+
+        /* أزرار التنقل والصلح */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .next-btn {
+            background-color: var(--secondary-color);
+            width: 100%;
+        }
+
+        /* أزرار الصلح والهروب */
+        .choice-container {
+            display: none;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 15px;
+            position: relative;
+            height: 80px;
+        }
+
+        .choice-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .yes-btn {
+            background-color: #2ec4b6;
+            color: white;
+            z-index: 100;
+        }
+
+        .no-btn {
+            background-color: #e63946;
+            color: white;
+            position: absolute;
+            transition: all 0.15s ease-out;
+            z-index: 101;
+        }
+
+        /* مشغل يوتيوب مخفي تماماً */
+        #youtube-player-container {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="youtube-player-container">
+        <div id="yt-player"></div>
+    </div>
+
+    <div class="container">
+        
+        <div id="login-section">
+            <div class="envelope-icon">✉️</div>
+            <h2>رسالة خاصة ليكي لوحدك ❤️</h2>
+            <p>أكتبي الباسورد عشان تفتحي الجواب</p>
+            <input type="password" id="password-input" placeholder="اكتبي الباسورد هنا...">
+            <button onclick="checkPassword()">افتحي الجواب 🔓</button>
+            <p class="error-msg" id="error-message">الباسورد غلط، جربي تاني يا قلبي! 😉</p>
+        </div>
+
+        <div id="content-section" style="display: none;">
+            
+            <div class="music-player">
+                <span style="font-size: 14px; font-weight: bold;">🎶 شغال دلوقتي...</span>
+                <button class="music-btn" id="music-control" onclick="toggleMusic()">⏸️</button>
+            </div>
+
+            <div class="timer-card">
+                <p>كل ثانية بتعدي وأنتي معايا وجوه قلبي... ⏳</p>
+                <div class="countdown">
+                    <div class="time-box">
+                        <span id="days">0</span>
+                        <label>يوم</label>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours">0</span>
+                        <label>ساعة</label>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes">0</span>
+                        <label>دقيقة</label>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds">0</span>
+                        <label>ثانية</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery">
+                
+                <div class="slide active">
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600" alt="صورة 1">
+                    <p>حقك عليا يا قلبي.. مكنش قصدي أزعلك خالص والله. أنتي عارفة إنك أغلى حاجة عندي ومقدرش أشوفك زعلانة مني ثانية واحدة. حبيت أصالحك بحاجة مختلفة تليق بيكي.. فعملتلك الموقع ده عشان أقولك آسف بجد! 🥺❤️</p>
+                </div>
+
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600" alt="صورة 2">
+                    <p>من يوم 19/6/2026 وحياتي اتغيرت وبقت أحلى بوجودك فيها. العداد اللي فوق ده بيحسب كل ثانية عدت علينا، وكل ثانية منهم غالية عليا أوي. مقدرش على زعلك يا روحي، واليوم اللي بنبقى زعلانين فيه بحسه ضايع من عمري.. صافي يا لبن؟ 🌸✨</p>
+                </div>
+
+                <div class="slide">
+                    <img src="/Users/youssefossama/Desktop/codingggg/web/WhatsApp Image 2026-07-15 at 17.35.18.jpeg" alt="صورة 3">
+                    <p>أنا بحبك جداً ومستعد أعمل أي حاجة عشان أشوف الضحكة دي تاني على وشك. يلا انسي الزعل بقى وخلينا نرجع أحسن من الأول.. مستنيكي تقوليلي سماح عشان نفتح صفحة جديدة يا قمري! 💕♾️</p>
+                </div>
+
+                <div class="slide" id="final-apology-slide">
+                    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=600" alt="صورة صلح">
+                    <p id="apology-text">بصي بقا.. أنا عارف إنك زعلانه و متضايقه مني اوي، بس والله العظيم مفيش في قلبي حد غيرك. أنا بقعد أفكر في كلامنا وتفاصيلنا وبلاقي نفسي ببتسم لوحدي زي العبيط. مقدرش أصلاً أعدي يوم وأنا عارف إنك شايلة مني أو زعلانة بسببي، بحس اليوم تقيل ومخنوق وملوش أي طعم.. أنتي ضحكتك دي هي اللي بتنورلي دنيتي بجد. أنا آسف توبة أزعلك تاني، ومستعد أعمل أي حاجة تراضيكي بس ترجعي تكلميني وتضحكي زي الأول.. صافي يا لبن وسماح بقا المرة دي؟ ❤️
+</p>
+                </div>
+
+            </div>
+
+            <div class="btn-container">
+                <button class="next-btn" id="slide-action-btn" onclick="nextSlide()">الكارت اللي بعده ✨</button>
+            </div>
+
+            <div class="choice-container" id="choice-buttons">
+                <button class="choice-btn yes-btn" onclick="acceptApology()">قبلت الاعتذار يا روحي ❤️</button>
+                <button class="choice-btn no-btn" id="runaway-btn" onmouseover="dodgeButton()" onclick="dodgeButton()">لا لسه شوية 🤨</button>
+            </div>
+
+        </div>
+
+    </div>
+<div id="yt-player" style="position: absolute; top: -9999px; left: -9999px; width: 0; height: 0;"></div>
+
+<div id="yt-player" style="position: absolute; top: -9999px; left: -9999px; width: 0; height: 0;"></div>
+
+<!-- مشغل الصوت المحلي (مخفي تماماً ويقرأ الملف الذي بجانبه) -->
+    <audio id="bg-music" loop>
+        <source src="/Users/youssefossama/Desktop/codingggg/web/Amr Diab - Bayen Habeit (Audio عمرو دياب - باين حبيت (كلمات.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+    </audio>
+
+    <script>
+        // ================= الإعدادات الخاصة بيك =================
+        const CORRECT_PASSWORD = "love"; 
+        const START_DATE = "2026-06-19T00:00:00"; 
+        // =======================================================
+
+        const audioPlayer = document.getElementById('bg-music');
+        let isMusicPlaying = false;
+
+        // التحقق وتشغيل الأغنية فوراً استجابةً لنقرة المستخدم
+        function checkPassword() {
+            const enteredPassword = document.getElementById('password-input').value;
+            const errorMsg = document.getElementById('error-message');
+
+            if (enteredPassword.toLowerCase() === CORRECT_PASSWORD.toLowerCase()) {
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('content-section').style.display = 'flex';
+                
+                // تشغيل ملف الـ MP3 المحلي مباشرة عند ضغط الزر لتخطي حظر المتصفح
+                if (audioPlayer) {
+                    audioPlayer.play().then(() => {
+                        isMusicPlaying = true;
+                        console.log("تم تشغيل الأغنية المحلية بنجاح!");
+                    }).catch(error => {
+                        console.log("حدث خطأ أثناء التشغيل التلقائي:", error);
+                    });
+                }
+                
+                setInterval(createHeart, 300);
+                startTimer();
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // زر التحكم بالتشغيل والإيقاف المؤقت
+        function toggleMusic() {
+            const btn = document.getElementById('music-control');
+            if (audioPlayer) {
+                if (isMusicPlaying) {
+                    audioPlayer.pause();
+                    btn.innerText = '▶️';
+                    isMusicPlaying = false;
+                } else {
+                    audioPlayer.play();
+                    btn.innerText = '⏸️';
+                    isMusicPlaying = true;
+                }
+            }
+        }
+
+        function startTimer() {
+            const startDate = new Date(START_DATE).getTime();
+
+            setInterval(() => {
+                const now = new Date().getTime();
+                const difference = now - startDate;
+
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = hours;
+                document.getElementById('minutes').innerText = minutes;
+                document.getElementById('seconds').innerText = seconds;
+            }, 1000);
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const actionBtn = document.getElementById('slide-action-btn');
+        const choiceContainer = document.getElementById('choice-buttons');
+        const runawayBtn = document.getElementById('runaway-btn');
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+
+            if (currentSlide === slides.length - 1) {
+                actionBtn.style.display = 'none'; 
+                choiceContainer.style.display = 'flex'; 
+                resetNoButtonPosition(); 
+            }
+        }
+
+        function dodgeButton() {
+            const container = document.querySelector('.container');
+            const containerWidth = container.clientWidth;
+            const containerHeight = container.clientHeight;
+
+            const randomX = Math.floor(Math.random() * (containerWidth - 120)) - (containerWidth / 2 - 60);
+            const randomY = Math.floor(Math.random() * (containerHeight - 150)) - (containerHeight / 2 - 50);
+
+            runawayBtn.style.left = `${randomX}px`;
+            runawayBtn.style.top = `${randomY}px`;
+        }
+
+        function resetNoButtonPosition() {
+            runawayBtn.style.left = '70%';
+            runawayBtn.style.top = '25px';
+        }
+
+        function acceptApology() {
+            choiceContainer.style.display = 'none';
+            
+            const apologyText = document.getElementById('apology-text');
+            const finalImage = document.querySelector('#final-apology-slide img');
+            
+            finalImage.src = "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600"; 
+            apologyText.innerHTML = "أيييوة كدة يا روحي! هي دي الكلمة اللي كنت مستنيها! 😍❤️<br>ربنا يخليكي ليا وميحرمنيش منك أبداً، بحبك يا أطيب وأجمل بنت في الدنيا! 💕🌹";
+            
+            for(let i=0; i<30; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerText = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</html>
